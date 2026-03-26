@@ -1,0 +1,35 @@
+﻿@startuml
+class BaseEnemy
+{
+    int vida
+    int strength
+    float moveSpeed
+    
+    void TakeDamage()
+    void Attack()
+    void CheckHealth()
+    void HandleDeath()
+}
+
+class MeleeEnemy{
+    float detectRange
+    
+    void CheckPlayerInRange()
+    void FollowPlayer()
+}
+
+class RangeEnemy{
+    float attackRange
+    float detectRange
+    
+    void CheckPlayerInRange()
+    void FollowPlayer()
+}
+
+class BossEnemy{}
+
+BaseEnemy ..> MeleeEnemy
+BaseEnemy .> RangeEnemy
+BaseEnemy ..> BossEnemy
+
+@enduml
