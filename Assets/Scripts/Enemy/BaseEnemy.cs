@@ -11,6 +11,7 @@ public abstract class BaseEnemy : MonoBehaviour
     protected void TakeDamage(int damage)
     {
         health -= damage;
+        Debug.Log("Current health: " + health);
         CheckHealth();
     }
 
@@ -34,6 +35,9 @@ public abstract class BaseEnemy : MonoBehaviour
             playerPosition,
             moveSpeed * Time.deltaTime);
     }
+
+    public float GetDetectRange() => detectRange;
+    public float GetMoveSpeed() => moveSpeed;
 
     protected abstract void Attack();
     protected abstract void CheckPlayerInRange();
